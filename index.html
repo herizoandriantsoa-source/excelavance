@@ -162,6 +162,22 @@ header.top{padding-bottom:10px}
 @media(max-width:900px){.rx .rxt{display:none}}
 @media(max-width:560px){.rx{gap:4px}.rx .rxb{padding:5px 8px;gap:4px;font-size:.78rem}.rx .rxb svg{width:14px;height:14px}}
 @media print{.rx{display:none}}
+
+/* Contact */
+.ctcw{max-width:760px;margin:0 auto;padding:22px 16px 10px}
+.sec-head h2{margin:0 0 4px;font-size:1.4rem}.sec-head p{margin:0 0 18px;color:var(--mu)}
+.cform{display:grid;gap:14px;max-width:720px}.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.fld input,.fld textarea{font:inherit;font-size:15px;font-weight:400;text-transform:none;letter-spacing:normal;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:9px;padding:10px 13px;width:100%}
+.fld textarea{resize:vertical;min-height:130px;line-height:1.55}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(33,115,70,.18)}
+.fld .bad{border-color:#c0392b}
+.fnote{font-size:.78rem;color:var(--mu);margin:0}
+.fact{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.fact .btn{font-weight:600;padding:9px 18px}.fact .btn[disabled]{opacity:.6;cursor:default}
+.fst{margin:0;font-size:.86rem}.fst.ok{color:var(--ac);font-weight:600}.fst.ko{color:#c0392b}
+@media(max-width:640px){.fr{grid-template-columns:1fr}.fact .btn{width:100%}}
+@media print{#p-contact,.ctcw{display:none!important}}
+#t-contact{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -177,7 +193,7 @@ header.top{padding-bottom:10px}
  <div class="prog"><b id="pt">0 / 0 manipulations faites</b><div class="bar"><i id="pb"></i></div></div>
  <button class="hb t" id="bp">🖨 Imprimer</button>
  <button class="hb" id="bt" aria-label="Thème">🌓</button>
- <div class="tabs" role="tablist"><button role="tab" id="t-lecon" aria-selected="true" data-tab="lecon">Leçon</button><button role="tab" id="t-pratique" aria-selected="false" data-tab="pratique">Pratique</button></div>
+ <div class="tabs" role="tablist"><button role="tab" id="t-lecon" aria-selected="true" data-tab="lecon">Leçon</button><button role="tab" id="t-pratique" aria-selected="false" data-tab="pratique">Pratique</button><button role="tab" id="t-contact" aria-selected="false" data-tab="contact">Contact</button></div>
 </header>
 <div class="pane ltab" id="p-lecon" role="tabpanel">
 <h1 class="lt">Leçon : Excel Avancé (Base de données, Consolidation et TCD)</h1>
@@ -359,7 +375,22 @@ header.top{padding-bottom:10px}
 </main>
 </div>
 </div>
-<footer class="ft">© TECHXPERT · Antananarivo — Contenu pédagogique de la formation Excel.<br><strong>Herizo Andriantsoa</strong> · 0347403141</footer>
+<div class="pane" id="p-contact" role="tabpanel" hidden><div class="ctcw"><section id="ecrire">
+    <div class="sec-head"><h2>Écrire un message</h2><p>Décrivez votre besoin en quelques lignes. Je réponds par e-mail, en général sous 48 heures.</p></div>
+    <form id="cf" class="cform" novalidate>
+      <input type="hidden" name="subject" value="Nouveau message depuis le portfolio">
+      <input type="hidden" name="from_name" value="Portfolio Herizo Andriantsoa">
+      <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="fr">
+        <label class="fld"><span>Nom</span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Votre nom"></label>
+        <label class="fld"><span>E-mail</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="vous@exemple.com"></label>
+      </div>
+      <label class="fld"><span>Message</span><textarea name="message" rows="6" required maxlength="3000" placeholder="Votre message"></textarea></label>
+      <p class="fnote">Vos informations servent uniquement à vous répondre.</p>
+      <div class="fact"><button class="btn pri" type="submit" id="cfb">Envoyer le message</button><p id="cfs" class="fst" role="status" aria-live="polite"></p></div>
+    </form>
+  </section></div></div>
+<footer class="ft">© TECHXPERT · Antananarivo — Contenu pédagogique de la formation Excel.<br><strong>Herizo Andriantsoa</strong> · 0347403141 · <a href="#" data-go="contact" onclick="return false">✉ Contact</a></footer>
 <script>
 /* ---------- données d'exemple ---------- */
 const RAW=[['2025-02-10','Cannes',780],['2025-01-06','Paris',2400],['2025-03-17','Lyon',1850],['2025-01-06','Lyon',640],['2025-02-10','Paris',3100],['2025-01-13','Cannes',1250],['2025-03-03','Paris',920],['2025-02-17','Lyon',2750],['2025-01-13','Paris',1980],['2025-04-07','Cannes',450],['2025-03-10','Cannes',1620],['2025-04-14','Paris',3560],['2025-02-03','Lyon',1120],['2025-04-21','Lyon',890],['2025-05-05','Paris',2210],['2025-05-12','Cannes',1740],['2025-01-20','Lyon',2330],['2025-05-19','Lyon',960],['2025-06-02','Paris',4050],['2025-06-09','Cannes',2890],['2025-02-24','Cannes',1480],['2025-06-16','Lyon',1590],['2025-03-24','Paris',710],['2025-04-28','Cannes',2040]];
@@ -549,7 +580,7 @@ function init(){build();prog();
  const spy=()=>{let cur=null;$$('.card[data-i]').forEach(c=>{if(c.getBoundingClientRect().top<140)cur=c});$$('#nav a').forEach(a=>a.classList.toggle('on',!!cur&&a.dataset.id==cur.id.slice(2)))};addEventListener('scroll',spy,{passive:true});spy()}
 init();
 
-(function(){const T=$$('.tabs button'),P={lecon:$('#p-lecon'),pratique:$('#p-pratique')};
+(function(){const T=$$('.tabs button'),P={lecon:$('#p-lecon'),pratique:$('#p-pratique'),contact:$('#p-contact')};
 const hh=()=>document.documentElement.style.setProperty('--hh',$('header.top').offsetHeight+'px');
 const go=(k,sc)=>{if(!P[k])k='lecon';T.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==k));for(const x in P)P[x].hidden=x!=k;
  document.body.classList.toggle('tl',k=='lecon');document.body.classList.remove('nav');try{localStorage.setItem('exavance:tab',k)}catch(e){}
@@ -588,6 +619,33 @@ addEventListener('scroll',f,{passive:true});f()})();
     to(url('hit',v)).then(function(r){return r.json()}).then(function(j){if(typeof j.value==='number')setN(v,j.value);else load()}).catch(function(){say('Merci pour votre avis (compteur indisponible).')})})});
   load();
 })();
+</script>
+<script>
+// Formulaire : envoi via Web3Forms
+function initCF(){
+(function(){
+  var KEY='9886ea58-8a1b-4b9c-8408-9b47aa281b64'; // à remplacer par la clé reçue par e-mail sur web3forms.com
+  var f=document.getElementById('cf');if(!f)return;
+  var st=document.getElementById('cfs'),bt=document.getElementById('cfb');
+  function say(t,c){st.textContent=t;st.className='fst '+(c||'')}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var d=new FormData(f),ok=true;
+    ['name','email','message'].forEach(function(n){var i=f.elements[n];var v=(i.value||'').trim();var bad=!v||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));i.classList.toggle('bad',bad);if(bad)ok=false});
+    if(!ok){say('Veuillez renseigner votre nom, un e-mail valide et votre message.','ko');return}
+    if(f.elements.botcheck.checked){return}
+    if(KEY.indexOf('VOTRE_')===0){say('Le formulaire n\'est pas encore activé. Écrivez-moi directement à herizo.andriantsoa@gmail.com.','ko');return}
+    var o={access_key:KEY};d.forEach(function(v,k){o[k]=v});
+    bt.disabled=true;say('Envoi en cours…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.success,j:j}})})
+      .then(function(x){if(x.ok){say('Merci, votre message a bien été envoyé. Je vous répondrai rapidement.','ok');f.reset()}else{say('L\'envoi a échoué. Réessayez ou écrivez-moi à herizo.andriantsoa@gmail.com.','ko')}})
+      .catch(function(){say('Connexion impossible. Réessayez ou écrivez-moi à herizo.andriantsoa@gmail.com.','ko')})
+      .then(function(){setTimeout(function(){bt.disabled=false},4000)});
+  });
+  f.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
+})();
+}
+initCF();
 </script>
 </body>
 </html>
